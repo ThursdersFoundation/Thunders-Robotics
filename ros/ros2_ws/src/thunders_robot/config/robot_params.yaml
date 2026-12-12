@@ -1,0 +1,19 @@
+# Parameters for the Thunders robot orchestration nodes.
+# Values match the firmware configuration (Core/Inc/motor_control.h and
+# Core/Src/safety_manager.c): omni-X drive, 3S LiPo battery, 1 kHz control loop.
+
+robot_node:
+  ros__parameters:
+    rate_hz: 20.0                    # state broadcast + command gate rate
+    cmd_timeout_sec: 0.5             # zero the command when /cmd_vel is silent
+    max_linear_velocity: 0.8         # m/s, matches firmware slew limits
+    max_angular_velocity: 1.5        # rad/s
+    battery_nominal_voltage: 11.1    # 3S LiPo nominal
+    battery_warn_voltage: 10.5
+    battery_critical_voltage: 9.9    # firmware FAULT_BATTERY_CRITICAL threshold
+
+robot_manager:
+  ros__parameters:
+    startup_timeout_sec: 10.0        # wait this long for /hardware_ready
+    recovery_attempts: 3             # automatic SAFE_STOP recovery tries
+    heartbeat_rate_hz: 1.0
