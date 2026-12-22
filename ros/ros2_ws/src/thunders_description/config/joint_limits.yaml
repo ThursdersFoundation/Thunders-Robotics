@@ -1,0 +1,31 @@
+# Joint limits for the Thunders omni wheels.
+# Sources: 80 mm omni wheel + 30:1 gearbox + 11 PPR encoders (1320 CPR),
+# firmware PWM at 20 kHz and the ROS-side max wheel speed clamp (16 rad/s).
+# 16 rad/s x 0.04 m = 0.64 m/s wheel linear speed
+# -> 0.64 x sqrt(2) = ~0.9 m/s body velocity ceiling at 45 deg.
+wheel_joints:
+  front_left_wheel_joint:
+    type: continuous
+    max_velocity: 16.0       # rad/s
+    max_effort: 3.0          # N.m (VNH5019 peak, ~2.6 A stall limit)
+    min_velocity: -16.0
+  front_right_wheel_joint:
+    type: continuous
+    max_velocity: 16.0
+    max_effort: 3.0
+    min_velocity: -16.0
+  rear_left_wheel_joint:
+    type: continuous
+    max_velocity: 16.0
+    max_effort: 3.0
+    min_velocity: -16.0
+  rear_right_wheel_joint:
+    type: continuous
+    max_velocity: 16.0
+    max_effort: 3.0
+    min_velocity: -16.0
+
+safety:
+  velocity_slew_rate: 8.0      # rad/s per control tick ceiling in firmware PID
+  firmware_max_linear_velocity: 0.8    # m/s enforced by robot_node
+  firmware_max_angular_velocity: 1.5   # rad/s enforced by robot_node
