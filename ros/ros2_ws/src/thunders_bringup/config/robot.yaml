@@ -1,0 +1,31 @@
+# Global bring-up configuration for the Thunders robot.
+# Frame names and limits are the single source of truth for the whole stack
+# (they mirror firmware/safety_manager.c and motor_control.h).
+
+robot_frames:
+  map: map
+  odom: odom
+  base: base_link
+  imu: imu_link
+  laser: laser_link
+  camera: camera_link
+  camera_optical: camera_optical_link
+  gps: gps_link
+  ultrasonic: [front_ultrasonic_link, back_ultrasonic_link,
+               left_ultrasonic_link, right_ultrasonic_link]
+
+robot_limits:
+  max_linear_velocity: 0.8      # m/s
+  max_angular_velocity: 1.5     # rad/s
+  wheel_radius: 0.04            # m
+  wheelbase_length: 0.3         # m, L = Lx + Ly (omni-X)
+
+battery:
+  cells: 3                      # 3S LiPo
+  nominal_voltage: 11.1
+  warn_voltage: 10.5
+  critical_voltage: 9.9         # firmware FAULT_BATTERY_CRITICAL
+
+startup:
+  hardware_ready_timeout_sec: 10.0
+  recovery_attempts: 3
