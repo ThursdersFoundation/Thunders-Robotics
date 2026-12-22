@@ -1,0 +1,41 @@
+# Sensor node parameters.
+
+imu_node:
+  ros__parameters:
+    frame_id: imu_link
+    gyro_bias_samples: 200          # ~2 s at 100 Hz; robot must be still
+    orientation_var: 1.0e-3
+    gyro_var: 1.0e-4
+
+lidar_node:
+  ros__parameters:
+    frame_id: laser_link
+    sector_count: 16                # firmware TLM_SCAN payload layout
+    range_min: 0.15                 # RPLidar A1M8 minimum
+    range_max: 12.0                 # RPLidar A1M8 maximum
+    angular_offset_deg: 0.0         # laser frame alignment
+
+camera_node:
+  ros__parameters:
+    device: /dev/video0
+    frame_id: camera_link
+    fps: 30.0
+    width: 640
+    height: 480
+    fx: 554.38                      # pinhole model, 60 deg horizontal FOV
+    fy: 554.38
+    cx: 320.5
+    cy: 240.5
+
+gps_node:
+  ros__parameters:
+    port: /dev/ttyUSB1
+    baudrate: 9600
+    frame_id: gps_link
+    reconnect_interval_sec: 2.0
+
+sensor_fusion_node:
+  ros__parameters:
+    odom_frame: odom
+    base_frame: base_link
+    imu_yaw_var: 5.0e-4
