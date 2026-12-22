@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- NavigateToPose behavior tree for the Thunders omni robot.
+     Replans at 1 Hz, retries the whole pipeline 6 times and falls back to
+     clearing the local/global costmaps between recovery attempts. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="6" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1" name="PathRecovery">
+            <ComputePathToPose goal="{goal}" path="{path}"
+                               planner_id="GridBased"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap"
+                                service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="ControlRecovery">
+          <FollowPath path="{path}" controller_id="FollowPath"/>
+          <ClearEntireCostmap name="ClearLocalCostmap"
+                              service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <RoundRobin name="RecoveryFallback">
+        <Spin spin_dist="1.57"/>
+        <Wait wait_duration="5"/>
+        <BackUp backup_dist="0.30" backup_speed="0.10"/>
+      </RoundRobin>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>
