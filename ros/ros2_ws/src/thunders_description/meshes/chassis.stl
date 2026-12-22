@@ -1,0 +1,86 @@
+solid chassis
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex -0.180000 -0.170000 0.060000
+      vertex 0.180000 -0.170000 0.060000
+      vertex 0.180000 0.170000 0.060000
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex -0.180000 -0.170000 0.060000
+      vertex 0.180000 0.170000 0.060000
+      vertex -0.180000 0.170000 0.060000
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
+    outer loop
+      vertex 0.180000 -0.170000 -0.060000
+      vertex -0.180000 -0.170000 -0.060000
+      vertex -0.180000 0.170000 -0.060000
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
+    outer loop
+      vertex 0.180000 -0.170000 -0.060000
+      vertex -0.180000 0.170000 -0.060000
+      vertex 0.180000 0.170000 -0.060000
+    endloop
+  endfacet
+  facet normal 1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex 0.180000 -0.170000 0.060000
+      vertex 0.180000 -0.170000 -0.060000
+      vertex 0.180000 0.170000 -0.060000
+    endloop
+  endfacet
+  facet normal 1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex 0.180000 -0.170000 0.060000
+      vertex 0.180000 0.170000 -0.060000
+      vertex 0.180000 0.170000 0.060000
+    endloop
+  endfacet
+  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex -0.180000 -0.170000 -0.060000
+      vertex -0.180000 -0.170000 0.060000
+      vertex -0.180000 0.170000 0.060000
+    endloop
+  endfacet
+  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex -0.180000 -0.170000 -0.060000
+      vertex -0.180000 0.170000 0.060000
+      vertex -0.180000 0.170000 -0.060000
+    endloop
+  endfacet
+  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
+    outer loop
+      vertex -0.180000 0.170000 0.060000
+      vertex 0.180000 0.170000 0.060000
+      vertex 0.180000 0.170000 -0.060000
+    endloop
+  endfacet
+  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
+    outer loop
+      vertex -0.180000 0.170000 0.060000
+      vertex 0.180000 0.170000 -0.060000
+      vertex -0.180000 0.170000 -0.060000
+    endloop
+  endfacet
+  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
+    outer loop
+      vertex 0.180000 -0.170000 0.060000
+      vertex -0.180000 -0.170000 0.060000
+      vertex -0.180000 -0.170000 -0.060000
+    endloop
+  endfacet
+  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
+    outer loop
+      vertex 0.180000 -0.170000 0.060000
+      vertex -0.180000 -0.170000 -0.060000
+      vertex 0.180000 -0.170000 -0.060000
+    endloop
+  endfacet
+endsolid chassis
