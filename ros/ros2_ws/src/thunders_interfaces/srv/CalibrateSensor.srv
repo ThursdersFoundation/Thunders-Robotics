@@ -1,0 +1,9 @@
+# Trigger a sensor calibration sequence.
+# Accepted sensor names: "imu" (gyro bias, needs the robot to stay still),
+# "ultrasonic" (distance offset), "lidar" (angular reference check),
+# "battery" (voltage reference re-read).
+string sensor
+uint8 duration_sec
+---
+bool success
+string message

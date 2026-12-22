@@ -1,0 +1,8 @@
+# Reset (and optionally set) the wheel odometry pose handled by
+# thunders_control/odometry_controller.
+float64 x
+float64 y
+float64 yaw
+---
+bool success
+string message
