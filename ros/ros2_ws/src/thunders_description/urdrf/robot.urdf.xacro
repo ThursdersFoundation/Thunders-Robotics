@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!-- Top-level model of the Thunders omni-drive robot.
+     Assembles chassis.xacro + wheels.xacro + sensors.xacro.
+
+     Key dimensions (mirror of the firmware configuration):
+       - omni wheels, diameter 80 mm (radius 0.04 m)
+       - wheel positions (+-0.15, +-0.15) m -> L = Lx + Ly = 0.3 m
+       - chassis footprint 0.36 x 0.34 m, height 0.12 m
+     Flatten with: xacro robot.urdf.xacro > robot.urdf -->
+<robot name="thunders" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Shared properties -->
+  <xacro:property name="wheel_radius" value="0.04"/>
+  <xacro:property name="wheel_width" value="0.02"/>
+  <xacro:property name="wheel_offset_xy" value="0.15"/>
+  <xacro:property name="wheel_z" value="${wheel_radius}"/>
+  <xacro:property name="chassis_length" value="0.36"/>
+  <xacro:property name="chassis_width" value="0.34"/>
+  <xacro:property name="chassis_height" value="0.12"/>
+  <xacro:property name="chassis_z" value="${wheel_radius + chassis_height / 2.0}"/>
+  <xacro:property name="roller_yaw" value="0.7853981633974483"/> <!-- 45 deg -->
+
+  <xacro:include filename="$(find thunders_description)/urdf/chassis.xacro"/>
+  <xacro:include filename="$(find thunders_description)/urdf/wheels.xacro"/>
+  <xacro:include filename="$(find thunders_description)/urdf/sensors.xacro"/>
+
+  <xacro:omni_chassis/>
+
+  <!-- Omni-X wheel placement: rollers at 45 deg (FL, FR, RL, RR).
+       roller_yaw is the yaw of the wheel frame; the wheel spins around
+       its local y axis, so the roller direction ends up at 45 deg. -->
+  <xacro:omni_wheel prefix="front_left"
+                    x="${wheel_offset_xy}" y="${wheel_offset_xy}"
+                    roller_yaw="${roller_yaw}"/>
+  <xacro:omni_wheel prefix="front_right"
+                    x="${wheel_offset_xy}" y="${-wheel_offset_xy}"
+                    roller_yaw="${-roller_yaw}"/>
+  <xacro:omni_wheel prefix="rear_left"
+                    x="${-wheel_offset_xy}" y="${wheel_offset_xy}"
+                    roller_yaw="${-roller_yaw}"/>
+  <xacro:omni_wheel prefix="rear_right"
+                    x="${-wheel_offset_xy}" y="${-wheel_offset_xy}"
+                    roller_yaw="${roller_yaw}"/>
+
+  <!-- Sensor frames: MPU6050 IMU, RPLidar A1M8, USB camera, GPS, 4x HC-SR04 -->
+  <xacro:sensor_imu/>
+  <xacro:sensor_lidar/>
+  <xacro:sensor_camera/>
+  <xacro:sensor_gps/>
+  <xacro:sensor_ultrasonic prefix="front" x="0.18" y="0.0" z="0.05" yaw="0.0"/>
+  <xacro:sensor_ultrasonic prefix="back" x="-0.18" y="0.0" z="0.05" yaw="3.141592653589793"/>
+  <xacro:sensor_ultrasonic prefix="left" x="0.0" y="0.17" z="0.05" yaw="1.5707963267948966"/>
+  <xacro:sensor_ultrasonic prefix="right" x="0.0" y="-0.17" z="0.05" yaw="-1.5707963267948966"/>
+</robot>

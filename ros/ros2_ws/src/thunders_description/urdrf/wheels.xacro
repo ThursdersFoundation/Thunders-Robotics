@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Omni wheel macro: continuous joint from base_link, mesh visual, cylinder
+     collision, cylinder inertia. The wheel spins around its local y axis;
+     the frame yaw (roller_yaw) places the roller direction at 45 deg for the
+     omni-X configuration. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="omni_wheel" params="prefix x y roller_yaw
+      radius:=0.04 width:=0.02 mass:=0.12
+      mesh:=meshes/wheel.stl">
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <!-- Wheel frame yawed by roller_yaw; spin axis = local y -->
+      <origin xyz="${x} ${y} ${radius}" rpy="0 0 ${roller_yaw}"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="3.0" velocity="16.0"/>
+      <dynamics damping="0.02" friction="0.0"/>
+      <safety_controller k_velocity="10.0"/>
+    </joint>
+
+    <transmission name="${prefix}_wheel_transmission">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${prefix}_wheel_joint">
+        <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${prefix}_wheel_motor">
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://thunders_description/${mesh}" scale="1 1 1"/>
+        </geometry>
+        <material name="wheel_black">
+          <color rgba="0.08 0.08 0.08 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi / 2.0} 0 0"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${width}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <!-- Solid cylinder around y: m/12*(3r^2+h^2) about x/z, m/2*r^2 about y -->
+        <inertia ixx="${mass / 12.0 * (3.0 * radius * radius + width * width)}"
+                 ixy="0.0" ixz="0.0"
+                 iyy="${mass / 2.0 * radius * radius}"
+                 iyz="0.0"
+                 izz="${mass / 12.0 * (3.0 * radius * radius + width * width)}"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+</robot>

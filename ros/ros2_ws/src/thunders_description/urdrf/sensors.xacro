@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<!-- Sensor macros. Frames mirror the firmware driver layout:
+       imu_link        MPU6050 on the controller board, top center
+       laser_link      RPLidar A1M8 on a printed mount at the front
+       camera_link     USB camera looking forward (+ optical frame)
+       gps_link        GNSS antenna on a mast, top rear
+       <prefix>_ultrasonic_link  HC-SR04 range sensors (front/back/left/right)
+     sensor_mount.stl is the small L-bracket under the lidar. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Simple fixed sensor link with inertial mass only (no collision).
+       parent defaults to base_link; lidar passes its mount link instead. -->
+  <xacro:macro name="sensor_link" params="name xyz rpy:=0 0 0 mass:=0.05 parent:=base_link">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.05 0.05 0.03"/>
+        </geometry>
+        <material name="sensor_gray">
+          <color rgba="0.4 0.4 0.42 1.0"/>
+        </material>
+      </visual>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="1e-5" ixy="0.0" ixz="0.0"
+                 iyy="1e-5" iyz="0.0"
+                 izz="1e-5"/>
+      </inertial>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="sensor_imu" params="xyz:=0 0 0.17">
+    <xacro:sensor_link name="imu_link" xyz="${xyz}" mass="0.02"/>
+  </xacro:macro>
+
+  <xacro:macro name="sensor_lidar" params="xyz:=0.14 0 0.20 mount_mesh:=meshes/sensor_mount.stl">
+    <!-- L-bracket under the lidar -->
+    <link name="lidar_mount_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://thunders_description/${mount_mesh}" scale="1 1 1"/>
+        </geometry>
+        <material name="sensor_gray">
+          <color rgba="0.4 0.4 0.42 1.0"/>
+        </material>
+      </visual>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.06"/>
+        <inertia ixx="1e-4" ixy="0.0" ixz="0.0"
+                 iyy="1e-4" iyz="0.0"
+                 izz="1e-4"/>
+      </inertial>
+    </link>
+    <joint name="lidar_mount_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_mount_link"/>
+      <origin xyz="${xyz}"/>
+    </joint>
+    <xacro:sensor_link name="laser_link" xyz="0 0 0.05" mass="0.19"
+                       parent="lidar_mount_link"/>
+  </xacro:macro>
+
+  <xacro:macro name="sensor_camera" params="xyz:=0.16 0 0.12">
+    <!-- Optical convention: camera_optical_link has z forward, x right, y down -->
+    <xacro:sensor_link name="camera_link" xyz="${xyz}" rpy="0 0 0" mass="0.08"/>
+    <link name="camera_optical_link"/>
+    <joint name="camera_optical_joint" type="fixed">
+      <parent link="camera_link"/>
+      <child link="camera_optical_link"/>
+      <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="sensor_gps" params="xyz:=-0.12 0 0.19">
+    <xacro:sensor_link name="gps_link" xyz="${xyz}" mass="0.03"/>
+  </xacro:macro>
+
+  <xacro:macro name="sensor_ultrasonic" params="prefix x y z yaw">
+    <xacro:sensor_link name="${prefix}_ultrasonic_link"
+                       xyz="${x} ${y} ${z}" rpy="0 0 ${yaw}" mass="0.04"/>
+  </xacro:macro>
+</robot>
