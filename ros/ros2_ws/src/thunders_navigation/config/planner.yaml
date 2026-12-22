@@ -1,0 +1,19 @@
+# Planner tuning fragment (reference; merged into nav2_params.yaml).
+# NavfnPlanner (Dijkstra) is the default global planner; switch to
+# SmacPlannerHybrid for better kinodynamic paths on the omni base.
+PlannerServer:
+  ros__parameters:
+    expected_planner_frequency: 1.0
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.5           # m, approach distance when goal is blocked
+      use_astar: false         # Dijkstra: smoother paths, fine at 20x20 m
+      allow_unknown: true
+
+# Alternative (commented reference):
+#     GridBased:
+#       plugin: "nav2_smac_planner/SmacPlannerHybrid"
+#       tolerance: 0.3
+#       motion_model_for_search: "OMNIDIRECTIONAL"
+#       minimum_turning_radius: 0.0
