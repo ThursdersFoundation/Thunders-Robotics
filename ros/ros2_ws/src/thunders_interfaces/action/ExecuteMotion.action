@@ -1,0 +1,13 @@
+# Goal: hold the requested body-frame motion for duration_sec.
+# The command is clamped by thunders_control/velocity_controller limits.
+thunders_interfaces/MotorCommand command
+float64 duration_sec
+---
+# Result
+bool success
+float64 distance_traveled
+string message
+---
+# Feedback (10 Hz)
+float32[3] current_velocity
+float64 elapsed_sec
