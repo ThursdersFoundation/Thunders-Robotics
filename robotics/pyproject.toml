@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thunders-robotics"
+version = "0.1.0"
+description = "Thunders Robotic robotics algorithms library (kinematics, dynamics, navigation, control)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+# The project root IS the robotics/ package, so scan one level above it.
+where = [".."]
+include = ["robotics*"]
