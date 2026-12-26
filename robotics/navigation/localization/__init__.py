@@ -1,0 +1,21 @@
+"""Facade for the localization subpackage (same API as the facade module
+``navigation/localization.py``)."""
+from robotics.navigation.localization.odometry import (  # noqa: F401
+    DiffDriveOdometry,
+    OmniDriveOdometry,
+)
+from robotics.navigation.localization.particle_filter import (  # noqa: F401
+    ParticleFilter,
+    systematic_resample,
+)
+from robotics.navigation.localization.extended_kalman_filter import (  # noqa: F401
+    ExtendedKalmanFilter,
+    PoseEKF,
+)
+from robotics.navigation.localization.monte_carlo_localization import (  # noqa: F401
+    MonteCarloLocalization,
+)
+
+__all__ = ["DiffDriveOdometry", "OmniDriveOdometry", "ParticleFilter",
+           "systematic_resample", "ExtendedKalmanFilter", "PoseEKF",
+           "MonteCarloLocalization"]
