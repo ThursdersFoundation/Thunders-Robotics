@@ -1,0 +1,27 @@
+# Localization subsystem configuration (LocalizationConfig).
+# Values mirror the dataclass defaults in autonomous/localization/localization_config.py.
+
+estimator: ekf            # ekf | particle | dead_reckoning
+
+# Geometry (differential drive).
+track_width: 0.35         # m between wheels
+
+# Initial state.
+initial_x: 0.0
+initial_y: 0.0
+initial_theta: 0.0        # rad
+initial_covariance: 0.1   # m^2
+
+# Motion noise.
+sigma_v: 0.05             # per sqrt-m travelled
+sigma_w: 0.05             # per sqrt-rad rotated
+sigma_theta: 0.02         # per sqrt-s (particle filter)
+
+# Measurement noise.
+position_fix_sigma: 0.20  # m (GPS / mocap / SLAM position fix)
+range_sigma: 0.15         # m (landmark range)
+bearing_sigma: 0.08       # rad (landmark bearing)
+
+# Particle filter.
+num_particles: 500
+seed: null                # set an int for reproducible runs

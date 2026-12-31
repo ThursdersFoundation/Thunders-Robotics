@@ -1,0 +1,30 @@
+# Obstacle avoidance configuration (ObstacleConfig).
+# Values mirror the dataclass defaults in
+# autonomous/obstacle_avoidance/obstacle_config.py.
+
+# Detection.
+cluster_distance_threshold: 0.15   # m between scan points (base)
+cluster_range_factor: 3.0          # scales with range * beam spacing
+min_cluster_size: 2                # points to accept a cluster
+max_detection_range: 8.0           # m
+
+# Tracking.
+gating_distance: 0.5               # max association distance (m)
+max_missed_updates: 5              # frames before a track is dropped
+track_process_sigma: 0.3           # KF process noise (accel m/s^2)
+track_measurement_sigma: 0.05
+
+# Classification.
+dynamic_speed_threshold: 0.25      # m/s => obstacle is "dynamic"
+static_confirm_updates: 3          # frames below threshold => static
+
+# Avoidance.
+preferred_method: dwa       # dwa | potential_field | velocity_obstacle
+command_smoothing: 0.6      # low-pass factor on output commands
+robot_radius: 0.20          # circumscribed footprint radius (m)
+
+# Emergency stop.
+emergency_deceleration: 2.5      # m/s^2 braking capability
+emergency_margin: 0.30           # extra stopping distance margin (m)
+emergency_corridor_width: 0.05   # m beyond the robot radius per side
+emergency_release_factor: 1.5    # must be clear by this much to release

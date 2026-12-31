@@ -1,0 +1,31 @@
+# Mapping subsystem configuration (MappingConfig).
+# Values mirror the dataclass defaults in autonomous/mapping/mapping_config.py.
+
+# Grid geometry.
+resolution: 0.10          # metres / cell
+map_width_cells: 400
+map_height_cells: 400
+map_origin: [-20.0, -20.0, 0.0]   # bottom-left corner (x, y, yaw)
+
+# Sensor model.
+max_range: 10.0           # m
+min_range: 0.05
+p_hit: 0.70               # occupancy probability of a hit cell
+p_miss: 0.40              # occupancy probability of a miss cell
+log_odds_cap: 5.0
+
+# SLAM scan matching.
+match_linear_window: 0.30   # +/- m searched around the odometry prediction
+match_linear_step: 0.05
+match_angle_window: 0.15    # +/- rad
+match_angle_step: 0.03
+match_prior_weight: 0.05    # penalty per metre of correction
+min_match_points: 8         # beams needed to attempt matching
+
+# Initial pose for SLAM.
+initial_x: 0.0
+initial_y: 0.0
+initial_theta: 0.0
+
+# Map maintenance.
+forgetting_factor: 1.0      # < 1 fades old evidence over time

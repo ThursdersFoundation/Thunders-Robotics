@@ -1,0 +1,34 @@
+# Path planning configuration (PlannerConfig).
+# Values mirror the dataclass defaults in autonomous/path_planning/planner_config.py.
+
+global_planner:
+  method: astar              # astar | dijkstra | rrt | rrt_star
+  allow_unknown: false       # plan through unobserved cells?
+  diagonal_moves: true       # 8-connected vs 4-connected
+  max_expansions: 200000     # safety valve against huge maps
+  inflation_radius: 0.0      # m; the navigation stack overrides this to 0.40
+  rrt_max_iterations: 5000
+  rrt_step_size: 0.30        # m per extension
+  rrt_goal_tolerance: 0.35   # m
+  rrt_goal_bias: 0.10        # fraction of samples at the goal
+  rrt_star_neighbour_radius: 0.80
+  rrt_seed: null             # set an int for reproducible RRT runs
+  shortcut_paths: true
+  smooth_iterations: 100
+
+local_planner:
+  max_speed: 0.8             # m/s
+  min_speed: 0.0             # m/s (no reversing by default)
+  max_yaw_rate: 1.5          # rad/s
+  max_accel: 0.6             # m/s^2
+  max_yaw_accel: 2.0         # rad/s^2
+  dt: 0.1                    # s
+  horizon: 2.5               # s of rollout
+  speed_samples: 7
+  yaw_samples: 11
+  weight_heading: 1.2
+  weight_clearance: 0.6
+  weight_speed: 0.4
+  weight_progress: 0.8       # rewards closing distance to the goal
+  robot_radius: 0.20         # m
+  clearance_cap: 1.0         # m; clearance beyond this scores max

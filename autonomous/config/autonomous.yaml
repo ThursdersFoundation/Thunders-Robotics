@@ -1,0 +1,27 @@
+# Thunders Robotics - autonomous stack top-level configuration.
+package: autonomous
+team: Thunders Robotics
+version: 1.0.0
+description: >-
+  Autonomous navigation stack: mapping, localization, path planning and
+  obstacle avoidance for a differential-drive robot.
+
+# TF frames (ROS-compatible names).
+frames:
+  map_frame: map
+  odom_frame: odom
+  base_frame: base_link
+
+# Loop rates (Hz).
+rates:
+  control_rate: 10      # navigation_manager.update()
+  planning_rate: 2      # global replanning ceiling
+  mapping_rate: 10      # scan integration / SLAM steps
+
+# Per-subsystem configuration files.
+config_files:
+  navigation: config/navigation.yaml
+  path_planning: config/path_planning.yaml
+  localization: config/localization.yaml
+  mapping: config/mapping.yaml
+  obstacle_avoidance: config/obstacle_avoidance.yaml

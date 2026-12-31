@@ -1,0 +1,49 @@
+# Navigation subsystem configuration (NavigationConfig).
+# Values mirror the dataclass defaults in autonomous/navigation/navigation_config.py.
+
+controller:
+  lookahead_distance: 0.60     # m of path fed to pure pursuit
+  min_lookahead: 0.25          # m when close to the goal
+  max_speed: 0.80              # m/s
+  max_yaw_rate: 1.50           # rad/s
+  curvature_slowdown: 1.20     # v / (1 + k * |curvature|)
+  rotate_threshold: 1.20       # rad; rotate in place beyond this
+  goal_xy_tolerance: 0.15      # m
+  goal_yaw_tolerance: 0.15     # rad (skipped when no goal yaw)
+  final_yaw_slow_speed: 0.4    # rad/s while aligning at the goal
+  robot_radius: 0.20           # m, for line-of-sight checks
+
+global_planner:
+  method: astar                # astar | dijkstra | rrt | rrt_star
+  inflation_radius: 0.40       # m; ~2x robot radius: pure pursuit cuts corners
+  allow_unknown: false
+  diagonal_moves: true
+  shortcut_paths: true
+  smooth_iterations: 100
+
+local_planner:
+  max_speed: 0.80              # m/s
+  max_yaw_rate: 1.50           # rad/s
+  max_accel: 0.6               # m/s^2
+  max_yaw_accel: 2.0           # rad/s^2
+  dt: 0.10                     # s
+  horizon: 2.5                 # s of rollout
+  speed_samples: 7
+  yaw_samples: 11
+  robot_radius: 0.20           # m
+
+obstacles:
+  preferred_method: dwa        # dwa | potential_field | velocity_obstacle
+  robot_radius: 0.20           # m
+  command_smoothing: 0.6       # low-pass on output commands
+  emergency_deceleration: 2.5  # m/s^2
+  emergency_margin: 0.30       # m added to the stopping distance
+  emergency_corridor_width: 0.05  # m beyond the robot radius per side
+
+# Mission behaviour.
+replan_interval: 2.0             # s between preventive replans
+stuck_timeout: 3.0               # s without goal progress => recover
+stuck_progress_tolerance: 0.05   # m of goal-distance improvement that counts
+recovery_duration: 1.0           # s of reversing in RECOVERING
+recovery_speed: -0.25            # m/s while recovering
+path_deviation_tolerance: 0.75   # m off-path => replan
